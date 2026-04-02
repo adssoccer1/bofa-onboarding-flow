@@ -1,0 +1,73 @@
+.mat-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.toolbar-title {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.toolbar-subtitle {
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+.onboarding-container {
+  max-width: 800px;
+  margin: 32px auto;
+  padding: 0 24px;
+
+  h1 {
+    color: #012169;
+    margin-bottom: 8px;
+  }
+
+  .subtitle {
+    color: #666;
+    margin-bottom: 32px;
+  }
+}
+
+.step-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid #eee;
+}
+
+.success-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 64px 24px;
+  text-align: center;
+
+  h2 {
+    color: #2e7d32;
+  }
+
+  p {
+    color: #666;
+    max-width: 400px;
+  }
+}
+
+.success-icon {
+  color: #4caf50;
+  font-size: 72px;
+  width: 72px;
+  height: 72px;
+  margin-bottom: 16px;
+}
+
+.mat-form-field {
+  margin-bottom: 8px;
+}
+
+.mat-card {
+  border-radius: 8px !important;
+}

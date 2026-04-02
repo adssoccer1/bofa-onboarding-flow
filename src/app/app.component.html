@@ -1,0 +1,52 @@
+<mat-toolbar color="primary">
+  <mat-icon>account_balance</mat-icon>
+  <span class="toolbar-title">Bank of America</span>
+  <span class="toolbar-subtitle">Account Onboarding</span>
+</mat-toolbar>
+
+<div class="onboarding-container" *ngIf="!isSubmitted">
+  <h1>{{ title }}</h1>
+  <p class="subtitle">Complete the steps below to open your new Bank of America account.</p>
+
+  <mat-horizontal-stepper linear #stepper>
+    <mat-step [stepControl]="personalInfoForm" label="Personal Info">
+      <app-personal-info-step></app-personal-info-step>
+      <div class="step-actions">
+        <button mat-raised-button color="primary" matStepperNext
+                [disabled]="personalInfoForm.invalid">
+          Next
+        </button>
+      </div>
+    </mat-step>
+
+    <mat-step [stepControl]="accountTypeForm" label="Account Type">
+      <app-account-type-step></app-account-type-step>
+      <div class="step-actions">
+        <button mat-button matStepperPrevious>Back</button>
+        <button mat-raised-button color="primary" matStepperNext
+                [disabled]="accountTypeForm.invalid">
+          Next
+        </button>
+      </div>
+    </mat-step>
+
+    <mat-step label="Review & Submit">
+      <app-review-step
+        [personalInfoForm]="personalInfoForm"
+        [accountTypeForm]="accountTypeForm">
+      </app-review-step>
+      <div class="step-actions">
+        <button mat-button matStepperPrevious>Back</button>
+        <button mat-raised-button color="primary" (click)="onSubmit()">
+          <mat-icon>check</mat-icon> Submit Application
+        </button>
+      </div>
+    </mat-step>
+  </mat-horizontal-stepper>
+</div>
+
+<div class="success-container" *ngIf="isSubmitted">
+  <mat-icon class="success-icon">check_circle</mat-icon>
+  <h2>Application Submitted!</h2>
+  <p>Thank you for choosing Bank of America. We'll review your application and contact you within 1-2 business days.</p>
+</div>

@@ -1,0 +1,29 @@
+<form [formGroup]="accountTypeForm" class="step-form">
+  <h3>Choose Your Account</h3>
+  <p class="step-description">Select the account type that best fits your needs.</p>
+
+  <mat-radio-group formControlName="accountType" class="account-options">
+    <mat-card *ngFor="let option of accountOptions"
+              class="account-option-card"
+              [class.selected]="accountTypeForm.get('accountType')?.value === option.value">
+      <mat-radio-button [value]="option.value">
+        <div class="option-content">
+          <mat-icon class="option-icon">{{ option.icon }}</mat-icon>
+          <div class="option-details">
+            <span class="option-label">{{ option.label }}</span>
+            <span class="option-description">{{ option.description }}</span>
+          </div>
+        </div>
+      </mat-radio-button>
+    </mat-card>
+  </mat-radio-group>
+
+  <div class="deposit-section" *ngIf="accountTypeForm.get('accountType')?.value">
+    <mat-form-field appearance="outline">
+      <mat-label>Initial Deposit Amount</mat-label>
+      <span matPrefix>$&nbsp;</span>
+      <input matInput type="number" formControlName="initialDeposit" placeholder="0.00">
+      <mat-error *ngIf="accountTypeForm.get('initialDeposit')?.hasError('min')">Minimum deposit is $25.00</mat-error>
+    </mat-form-field>
+  </div>
+</form>

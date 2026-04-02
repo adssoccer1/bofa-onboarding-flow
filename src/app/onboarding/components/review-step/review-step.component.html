@@ -1,0 +1,48 @@
+<div class="review-container">
+  <h3>Review Your Application</h3>
+  <p class="step-description">Please review the information below before submitting.</p>
+
+  <mat-card class="review-card" *ngIf="personalInfoForm">
+    <mat-card-header>
+      <mat-card-title>Personal Information</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="review-row">
+        <span class="review-label">Name</span>
+        <span class="review-value">{{ personalInfoForm.get('firstName')?.value }} {{ personalInfoForm.get('lastName')?.value }}</span>
+      </div>
+      <mat-divider></mat-divider>
+      <div class="review-row">
+        <span class="review-label">Email</span>
+        <span class="review-value">{{ personalInfoForm.get('email')?.value }}</span>
+      </div>
+      <mat-divider></mat-divider>
+      <div class="review-row">
+        <span class="review-label">Phone</span>
+        <span class="review-value">{{ personalInfoForm.get('phone')?.value }}</span>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card class="review-card" *ngIf="accountTypeForm">
+    <mat-card-header>
+      <mat-card-title>Account Details</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="review-row">
+        <span class="review-label">Account Type</span>
+        <span class="review-value">{{ getAccountLabel(accountTypeForm.get('accountType')?.value) }}</span>
+      </div>
+      <mat-divider></mat-divider>
+      <div class="review-row">
+        <span class="review-label">Initial Deposit</span>
+        <span class="review-value">{{ accountTypeForm.get('initialDeposit')?.value | currency }}</span>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <div class="terms-notice">
+    <mat-icon>info</mat-icon>
+    <span>By submitting, you agree to the Bank of America account terms and conditions.</span>
+  </div>
+</div>

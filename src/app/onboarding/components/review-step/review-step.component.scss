@@ -1,0 +1,43 @@
+.review-container {
+  max-width: 600px;
+}
+
+.step-description {
+  color: #666;
+  margin-bottom: 24px;
+}
+
+.review-card {
+  margin-bottom: 16px;
+}
+
+.review-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+}
+
+.review-label {
+  color: #666;
+  font-size: 14px;
+}
+
+.review-value {
+  font-weight: 500;
+}
+
+.terms-notice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #666;
+  font-size: 13px;
+  margin-top: 16px;
+
+  mat-icon {
+    color: #1565c0;
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+  }
+}

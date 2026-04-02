@@ -1,0 +1,46 @@
+<form [formGroup]="personalInfoForm" class="step-form">
+  <h3>Personal Information</h3>
+  <p class="step-description">Please provide your personal details to get started.</p>
+
+  <div class="form-row">
+    <mat-form-field appearance="outline">
+      <mat-label>First Name</mat-label>
+      <input matInput formControlName="firstName" placeholder="John">
+      <mat-error *ngIf="personalInfoForm.get('firstName')?.hasError('required')">First name is required</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Last Name</mat-label>
+      <input matInput formControlName="lastName" placeholder="Smith">
+      <mat-error *ngIf="personalInfoForm.get('lastName')?.hasError('required')">Last name is required</mat-error>
+    </mat-form-field>
+  </div>
+
+  <div class="form-row">
+    <mat-form-field appearance="outline">
+      <mat-label>Email Address</mat-label>
+      <input matInput formControlName="email" type="email" placeholder="john.smith@email.com">
+      <mat-error *ngIf="personalInfoForm.get('email')?.hasError('email')">Please enter a valid email</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Phone Number</mat-label>
+      <input matInput formControlName="phone" placeholder="(555) 123-4567">
+      <mat-error *ngIf="personalInfoForm.get('phone')?.hasError('required')">Phone number is required</mat-error>
+    </mat-form-field>
+  </div>
+
+  <div class="form-row">
+    <mat-form-field appearance="outline">
+      <mat-label>Date of Birth</mat-label>
+      <input matInput formControlName="dateOfBirth" type="date">
+      <mat-error *ngIf="personalInfoForm.get('dateOfBirth')?.hasError('required')">Date of birth is required</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Social Security Number</mat-label>
+      <input matInput formControlName="ssn" placeholder="XXX-XX-XXXX">
+      <mat-error *ngIf="personalInfoForm.get('ssn')?.hasError('pattern')">Format: XXX-XX-XXXX</mat-error>
+    </mat-form-field>
+  </div>
+</form>
