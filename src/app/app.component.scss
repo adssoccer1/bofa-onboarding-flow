@@ -1,4 +1,4 @@
-.mat-toolbar {
+.mat-mdc-toolbar {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -64,10 +64,10 @@
   margin-bottom: 16px;
 }
 
-.mat-form-field {
+.mat-mdc-form-field {
   margin-bottom: 8px;
 }
 
-.mat-card {
+.mat-mdc-card {
   border-radius: 8px !important;
 }

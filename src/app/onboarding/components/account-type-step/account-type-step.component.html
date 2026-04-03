@@ -3,7 +3,7 @@
   <p class="step-description">Select the account type that best fits your needs.</p>
 
   <mat-radio-group formControlName="accountType" class="account-options">
-    <mat-card *ngFor="let option of accountOptions"
+    <mat-card appearance="outlined" *ngFor="let option of accountOptions"
               class="account-option-card"
               [class.selected]="accountTypeForm.get('accountType')?.value === option.value">
       <mat-radio-button [value]="option.value">
